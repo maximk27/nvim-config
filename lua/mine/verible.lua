@@ -1,11 +1,11 @@
 -- Per-project verible-verilog-format style.
 -- A `.verible-format` file (verible flags, one per line, `#` comments) in the file's
 -- directory or any parent is passed to verible as --flagfile, and its
--- --indentation_spaces also sets shiftwidth. A `# nvim: no-format-on-save` line
--- turns off format-on-save for that project. No file -> verible defaults (2 spaces).
+-- --indentation_spaces also sets shiftwidth. No file -> 4 spaces.
+-- (Format-on-save is disabled for verilog in lua/plugins/format.lua.)
 local M = {}
 
-M.default_indent = 2
+M.default_indent = 4
 
 ---@param path string file or directory to search upward from
 ---@return string|nil

@@ -12,7 +12,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	command = "setlocal tabstop=2 shiftwidth=2 softtabstop=2",
 })
 
--- verilog: spaces, width from the project's .verible-format (default 2, verible's default)
+-- verilog: spaces, width from the project's .verible-format (default 4)
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "verilog", "systemverilog" },
 	callback = function(args)

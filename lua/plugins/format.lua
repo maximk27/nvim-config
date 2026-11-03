@@ -17,7 +17,7 @@ local function config()
 			verible = {
 				prepend_args = function(_, ctx)
 					local file = require("mine.verible").find(ctx.filename)
-					return file and { "--flagfile=" .. file } or {}
+					return file and { "--flagfile=" .. file } or { "--indentation_spaces=" .. require("mine.verible").default_indent }
 				end,
 			},
 		},
@@ -26,7 +26,8 @@ local function config()
 		},
 		format_on_save = function(bufnr)
 			local ft = vim.bo[bufnr].filetype
-			if (ft == "verilog" or ft == "systemverilog") and not require("mine.verible").settings(bufnr).format_on_save then
+			-- verilog: no format on save (format manually with == / gq)
+			if ft == "verilog" or ft == "systemverilog" then
 				return nil
 			end
 			-- These options will be passed to conform.format()
