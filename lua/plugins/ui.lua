@@ -22,15 +22,6 @@ local function notify_config()
 end
 
 return {
-	-- lsp time out
-	{
-		"zeioth/garbage-day.nvim",
-		event = "VeryLazy",
-		opts = {
-			grace_period = 60 * 10, -- in s
-		},
-	},
-
 	-- rainbow coded params etc
 	{
 		"hiphish/rainbow-delimiters.nvim",

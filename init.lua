@@ -12,6 +12,7 @@ end
 
 require("config.lazy")
 require("mine.lsp")
+require("mine.lsp_idle")
 
 require("mine.settings")
 require("mine.bindings")
