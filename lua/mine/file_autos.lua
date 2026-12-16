@@ -77,3 +77,18 @@ for i = 1, #language_templates do
 		end,
 	})
 end
+
+-- godot: gdscript/shaders use tabs (matches the Godot editor)
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "gdscript", "gdshader", "gdresource" },
+	command = "setlocal noexpandtab tabstop=4 shiftwidth=4 softtabstop=0",
+})
+
+-- godot: when started inside a Godot project, listen on a fixed pipe so Godot's
+-- "external editor" setting can open files in this nvim (see godot_pipe below)
+if vim.fn.filereadable(vim.fn.getcwd() .. "/project.godot") == 1 then
+	local godot_pipe = vim.fn.stdpath("cache") .. "/godot.pipe"
+	if not vim.uv.fs_stat(godot_pipe) then
+		pcall(vim.fn.serverstart, godot_pipe)
+	end
+end

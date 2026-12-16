@@ -35,6 +35,10 @@ local function config()
 			gitsigns.blame_line({ full = true })
 		end)
 
+		vim.keymap.set("v", ";a", function()
+			require("gitsigns").reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
+		end, { buffer = bufnr, desc = "Reset selected hunks" })
+
 		map("n", ";d", function()
 			if vim.wo.diff then
 				vim.cmd("wincmd o")

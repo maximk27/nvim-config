@@ -16,6 +16,10 @@ local function config()
 		"markdown",
 		"markdown_inline",
 		"systemverilog", -- also used for verilog filetype
+		"c_sharp",
+		"gdscript",
+		"godot_resource", -- .tscn / .tres
+		"gdshader",
 	})
 
 	vim.api.nvim_create_autocmd("FileType", {
