@@ -41,21 +41,57 @@ end
 
 setup_native_statusline()
 
-vim.keymap.set("n", "<leader>=", function()
-	if vim.o.background == "dark" then
-		vim.o.background = "light"
-	else
-		vim.o.background = "dark"
+-- light/dark is shared with alacritty through ~/scripts/theme-mode (dotfiles), which writes
+-- the mode to this file; every running nvim watches it and follows
+local mode_dir = (vim.env.XDG_STATE_HOME or vim.fn.expand("~/.local/state")) .. "/theme-mode"
+local mode_file = mode_dir .. "/mode"
+
+local function read_mode()
+	local f = io.open(mode_file)
+	local mode = f and f:read("*l")
+	if f then
+		f:close()
 	end
+	return (mode == "dark" or mode == "light") and mode or "light"
+end
+
+local function apply_mode(mode)
+	if vim.o.background == mode and vim.g.colors_name then
+		return
+	end
+	vim.o.background = mode
 	vim.cmd.colorscheme(vim.g.colors_name or "default")
-end)
+end
+
+-- watch the directory: theme-mode replaces the file (rename), which a file watch would lose
+vim.fn.mkdir(mode_dir, "p")
+local watcher = vim.uv.new_fs_event()
+if watcher then
+	watcher:start(mode_dir, {}, function(_, fname)
+		if fname == "mode" then
+			vim.schedule(function()
+				apply_mode(read_mode())
+			end)
+		end
+	end)
+end
+
+-- toggles everything (alacritty too) when the script is around, else just this nvim
+vim.keymap.set("n", "<leader>=", function()
+	local script = vim.fn.expand("~/scripts/theme-mode")
+	if vim.fn.executable(script) == 1 then
+		vim.system({ script, "toggle" })
+	else
+		apply_mode(vim.o.background == "dark" and "light" or "dark")
+	end
+end, { desc = "Toggle light/dark theme" })
 
 vim.opt.fillchars:append({ diff = "·" })
 
 -- lite / fresh machines won't have solarized: use the export in colors/, else the built-in default
 local has_solarized, solarized = pcall(require, "solarized")
 if not has_solarized then
-	vim.o.background = "light"
+	vim.o.background = read_mode()
 	if not pcall(vim.cmd.colorscheme, "solarized-autumn") then
 		vim.cmd.colorscheme("default")
 	end
@@ -75,6 +111,8 @@ solarized.setup({
 	on_highlights = function(colors, color)
 		local darken = color.darken
 		local blend = color.blend
+		-- diff tints are blended into the editor background, whichever mode is active
+		local bg = vim.o.background == "dark" and colors.base03 or colors.base3
 
 		return {
 			["@variable.parameter"] = { fg = colors.base0, italic = false },
@@ -83,13 +121,13 @@ solarized.setup({
 			Search = { bg = colors.yellow, fg = colors.base03, bold = true },
 			IncSearch = { bg = colors.orange, fg = colors.base03, bold = true },
 
-			DiffAdd = { bg = blend(colors.green, colors.base3, 0.25), fg = colors.base00 },
-			DiffDelete = { bg = blend(colors.red, colors.base3, 0.25), fg = colors.base1, strikethrough = false },
-			DiffChange = { bg = blend(colors.yellow, colors.base3, 0.20), fg = colors.base00 },
-			DiffText = { bg = blend(colors.blue, colors.base3, 0.40), fg = colors.base03, bold = true },
+			DiffAdd = { bg = blend(colors.green, bg, 0.25), fg = colors.base00 },
+			DiffDelete = { bg = blend(colors.red, bg, 0.25), fg = colors.base1, strikethrough = false },
+			DiffChange = { bg = blend(colors.yellow, bg, 0.20), fg = colors.base00 },
+			DiffText = { bg = blend(colors.blue, bg, 0.40), fg = colors.base03, bold = true },
 		}
 	end,
 })
 
-vim.o.background = "light"
+vim.o.background = read_mode()
 vim.cmd.colorscheme("solarized")

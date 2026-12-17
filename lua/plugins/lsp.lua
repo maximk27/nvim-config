@@ -141,8 +141,8 @@ return {
 			},
 			update_in_insert = true,
 			warn_no_results = false,
-			auto_close = true,
-			open_no_results = false,
+			auto_close = false,
+			open_no_results = true,
 			focus = true,
 			modes = {
 				diagnostics = {
