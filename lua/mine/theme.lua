@@ -87,6 +87,8 @@ vim.keymap.set("n", "<leader>=", function()
 end, { desc = "Toggle light/dark theme" })
 
 vim.opt.fillchars:append({ diff = "·" })
+vim.opt.diffopt:remove("inline:char")
+vim.opt.diffopt:append("inline:word")
 
 -- lite / fresh machines won't have solarized: use the export in colors/, else the built-in default
 local has_solarized, solarized = pcall(require, "solarized")
@@ -121,10 +123,12 @@ solarized.setup({
 			Search = { bg = colors.yellow, fg = colors.base03, bold = true },
 			IncSearch = { bg = colors.orange, fg = colors.base03, bold = true },
 
-			DiffAdd = { bg = blend(colors.green, bg, 0.25), fg = colors.base00 },
-			DiffDelete = { bg = blend(colors.red, bg, 0.25), fg = colors.base1, strikethrough = false },
-			DiffChange = { bg = blend(colors.yellow, bg, 0.20), fg = colors.base00 },
-			DiffText = { bg = blend(colors.blue, bg, 0.40), fg = colors.base03, bold = true },
+			DiffAdd = { bg = blend(colors.green, bg, 0.15), fg = "NONE" },
+			DiffChange = { bg = blend(colors.green, bg, 0.15), fg = "NONE" },
+			DiffText = { bg = blend(colors.green, bg, 0.35), fg = "NONE", bold = false, reverse = false },
+			DiffDelete = { bg = "NONE", fg = colors.base1, reverse = false, strikethrough = false },
+			DiffOldLine = { bg = blend(colors.red, bg, 0.15) },
+			DiffOldText = { bg = blend(colors.red, bg, 0.35) },
 		}
 	end,
 })

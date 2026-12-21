@@ -73,6 +73,14 @@ local function config()
 
 	local actions = require("diffview.actions")
 	require("diffview").setup({
+		hooks = {
+			diff_buf_win_enter = function(_, winid, ctx)
+				if ctx.layout_name:match("^diff2") and ctx.symbol == "a" then
+					vim.wo[winid].winhighlight =
+						"DiffAdd:DiffOldLine,DiffChange:DiffOldLine,DiffText:DiffOldText,DiffTextAdd:DiffOldText"
+				end
+			end,
+		},
 		view = {
 			default = {
 				layout = "diff2_horizontal",
