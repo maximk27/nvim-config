@@ -49,6 +49,9 @@ for _, n in ipairs({ "", "2-", "3-", "4-" }) do
 end
 vim.keymap.set({ "n", "i", "x" }, "<RightDrag>", "<Nop>")
 
+-- no multicursor on ctrl+click (built into nvim 0.13); Q and friends still work
+vim.keymap.set("n", "<C-LeftMouse>", "<Nop>")
+
 -- reset
 vim.keymap.set("n", "_", ":e!<CR>", { noremap = true, silent = true })
 
