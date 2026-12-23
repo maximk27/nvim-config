@@ -72,60 +72,8 @@ vim.keymap.set("n", "<leader>wr", function()
 	vim.notify("Copied full path")
 end)
 
--- link to obsidian
+-- toggle line wrap (current window)
 vim.keymap.set("n", "<leader>p", function()
-	local filetype = vim.bo.filetype
-	if filetype ~= "markdown" then
-		vim.notify("Obsidian: not an markdown file", vim.log.levels.WARN)
-		return
-	end
-
-	-- get git root
-	local root = vim.fn.system("git rev-parse --show-toplevel")
-
-	-- get rid of appended \n
-	root = root:sub(0, #root - 1)
-
-	-- setup default name
-	local default_name = ""
-	if vim.v.shell_error == 0 then
-		default_name = vim.fn.fnamemodify(root, ":t")
-	end
-
-	-- get name
-	local ok, name = pcall(vim.fn.input, "Name(empty default): ")
-	if not ok then
-		return
-	end
-
-	-- default
-	if name == "" then
-		name = default_name
-	end
-
-	-- no default or normal input
-	if name == "" then
-		vim.notify("Obsidian: cannot default because no git repo", vim.log.levels.ERROR)
-		return
-	end
-
-	-- add ext
-	name = name .. ".md"
-
-	local vault = "~/obsidian/"
-	local obs_dir = "Repos/"
-	local obs_path = vault .. obs_dir .. name
-
-	local curr_path = vim.fn.expand("%:p")
-
-	-- link symbbolic from curr path to vault/obs_path
-	local cmd = "ln -s " .. curr_path .. " " .. obs_path
-	local output = vim.fn.system(cmd)
-
-	-- error linking
-	if vim.v.shell_error ~= 0 then
-		vim.notify("Obsidian: ran " .. cmd .. "\ngot: " .. output, vim.log.levels.ERROR)
-	else
-		vim.notify("Obsidian: linked with name " .. name)
-	end
+	vim.wo.wrap = not vim.wo.wrap
+	vim.notify("Wrap " .. (vim.wo.wrap and "on" or "off"))
 end)
