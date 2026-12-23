@@ -75,5 +75,4 @@ end)
 -- toggle line wrap (current window)
 vim.keymap.set("n", "<leader>p", function()
 	vim.wo.wrap = not vim.wo.wrap
-	vim.notify("Wrap " .. (vim.wo.wrap and "on" or "off"))
 end)
