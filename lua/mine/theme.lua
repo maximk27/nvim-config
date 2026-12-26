@@ -110,15 +110,29 @@ solarized.setup({
 		treesitter = true,
 		lspconfig = false,
 	},
+	-- gruvbox background and normal text, solarized accents
+	on_colors = function(colors, color)
+		local dark = vim.o.background == "dark"
+		local base = dark and { base04 = "#1d2021", base03 = "#282828", base02 = "#3c3836", base0 = "#ebdbb2" }
+			or { base4 = "#f2e5bc", base3 = "#fbf1c7", base2 = "#ebdbb2", base00 = "#3c3836" }
+		-- the mix_* tints are accents blended into the background, so redo them for the new one
+		for _, name in ipairs({ "blue", "cyan", "green", "magenta", "orange", "red", "violet", "yellow" }) do
+			base["mix_" .. name] = color.blend(colors[name], dark and base.base03 or base.base3, dark and 0.3 or 0.1)
+		end
+		return base
+	end,
 	on_highlights = function(colors, color)
 		local darken = color.darken
 		local blend = color.blend
 		-- diff tints are blended into the editor background, whichever mode is active
 		local bg = vim.o.background == "dark" and colors.base03 or colors.base3
+		local normal = vim.o.background == "dark" and colors.base0 or colors.base00
 
 		return {
-			["@variable.parameter"] = { fg = colors.base0, italic = false },
-			["@lsp.type.parameter"] = { fg = colors.base0, italic = false },
+			-- parameters look like normal text
+			Parameter = { fg = normal, italic = false },
+			["@variable.parameter"] = { fg = normal, italic = false },
+			["@lsp.type.parameter"] = { fg = normal, italic = false },
 
 			Search = { bg = colors.yellow, fg = colors.base03, bold = true },
 			IncSearch = { bg = colors.orange, fg = colors.base03, bold = true },
