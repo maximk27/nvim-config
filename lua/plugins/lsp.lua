@@ -73,19 +73,6 @@ local function config()
 		cmd = { "verible-verilog-ls", "--rules_config_search" },
 	})
 
-	-- c# (binary: `dotnet tool install --global csharp-ls`)
-	-- metadata-uris lets gd jump into decompiled framework/Godot sources (csharpls-extended)
-	vim.lsp.config("csharp_ls", {
-		cmd = function(dispatchers, cfg)
-			return vim.lsp.rpc.start({ "csharp-ls", "--features", "metadata-uris" }, dispatchers, {
-				cwd = cfg.cmd_cwd or cfg.root_dir,
-				env = cfg.cmd_env,
-				detached = cfg.detached,
-			})
-		end,
-	})
-	require("csharpls_extended").buf_read_cmd_bind()
-
 	-- gdscript: no binary, connects to the Godot editor's LSP (editor must be open)
 	vim.lsp.config("gdscript", {})
 
@@ -100,7 +87,6 @@ local function config()
 		"marksman",
 		"protobuf_language_server",
 		"verible",
-		"csharp_ls",
 		"gdscript",
 	}
 
@@ -118,7 +104,9 @@ return {
 		dependencies = {
 			"williamboman/mason.nvim",
 			"hrsh7th/cmp-nvim-lsp",
-			"Decodetalkers/csharpls-extended-lsp.nvim",
+			-- c#: enables its own "roslyn" server
+			-- (binary: `dotnet tool install --global roslyn-language-server --prerelease`)
+			{ "seblyng/roslyn.nvim", opts = {} },
 		},
 		config = config,
 	},
