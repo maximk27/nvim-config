@@ -2,36 +2,21 @@ local function config()
 	local dap = require("dap")
 	local dapui = require("dapui")
 	dapui.setup({
+		-- long c++ type names push the value out of view
+		render = { max_type_length = 20 },
 		layouts = {
 			{
 				elements = {
-					{
-						id = "watches",
-						size = 0.2,
-					},
-					{
-						id = "scopes",
-						size = 0.6,
-					},
-					{
-						id = "breakpoints",
-						size = 0.2,
-					},
+					{ id = "scopes", size = 0.55 },
+					{ id = "stacks", size = 0.25 },
+					{ id = "watches", size = 0.2 },
 				},
 				position = "left",
-				size = 40,
+				size = 55,
 			},
 			{
-				elements = {
-					{
-						id = "repl",
-						size = 0.5,
-					},
-					{
-						id = "console",
-						size = 0.5,
-					},
-				},
+				-- program output, gdb commands and the mouse buttons
+				elements = { { id = "repl", size = 1 } },
 				position = "bottom",
 				size = 10,
 			},
@@ -99,6 +84,10 @@ local function config()
 		dap.toggle_breakpoint()
 	end, { desc = "Toggle breakpoint" })
 
+	vim.keymap.set({ "n", "x" }, "\\e", function()
+		dapui.eval()
+	end, { desc = "Show value under cursor" })
+
 	-- toggle a breakpoint on the clicked line; false if it isn't a line in a file
 	local function click_breakpoint(pos)
 		local win = pos.winid
@@ -137,12 +126,7 @@ local function config()
 	dap.listeners.before.launch.dapui_config = function()
 		dapui.open()
 	end
-	dap.listeners.before.event_terminated.dapui_config = function()
-		dapui.close()
-	end
-	dap.listeners.before.event_exited.dapui_config = function()
-		dapui.close()
-	end
+	-- stays open when the program ends, so its output can be read (\t or \q closes it)
 end
 
 return {
