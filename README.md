@@ -25,6 +25,11 @@
 - lsp: [pyright](https://github.com/microsoft/pyright)
 - format: [ruff](https://pypi.org/project/ruff/)
 
+### java
+- lsp: [jdtls](https://download.eclipse.org/jdtls/milestones/) unpacked to `~/.local/share/jdtls`, with `bin/jdtls` linked into `PATH` (needs Java 21+)
+- lombok (optional): [lombok.jar](https://projectlombok.org/download) in `~/.local/share/jdtls`
+- debug + test: `:MasonInstall java-debug-adapter java-test`
+
 ### assembly
 - lsp: [asm-lsp](https://github.com/bergercookie/asm-lsp)
 
