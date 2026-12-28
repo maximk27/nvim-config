@@ -58,4 +58,15 @@ return {
 	},
 
 	{ "rcarriga/nvim-notify", event = "VeryLazy", config = notify_config },
+
+	-- popup with the available keys; only for the debug prefix, other prefixes are untouched
+	{
+		"folke/which-key.nvim",
+		event = "VeryLazy",
+		opts = {
+			delay = 200,
+			triggers = { { "\\", mode = "n" } },
+			spec = { { "\\", group = "debug" } },
+		},
+	},
 }

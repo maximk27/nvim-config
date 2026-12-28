@@ -5,6 +5,7 @@
 #### c/c++
 - lsp: clangd
 - format: clang-format
+- debug: gdb 14+ (compile with `-g -O0`)
 
 #### lua
 - lsp: [lua-language-server](https://github.com/LuaLS/lua-language-server)

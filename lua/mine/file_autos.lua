@@ -42,15 +42,12 @@ local launch_json_template = [[
   "configurations": [
     {
       "name": "Run launch.json",
-      "type": "cppdbg",
+      "type": "gdb",
       "request": "launch",
       "program": "${workspaceFolder}/<executable>",
       "args": [],
       "cwd": "${workspaceFolder}/<where_to_run>",
-      "stopAtEntry": false,
-      "externalConsole": false,
-      "MIMode": "gdb",
-      "miDebuggerPath": "/usr/bin/gdb"
+      "stopAtBeginningOfMainSubprogram": false
     }
   ]
 }

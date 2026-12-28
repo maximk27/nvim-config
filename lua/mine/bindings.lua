@@ -50,6 +50,7 @@ end
 vim.keymap.set({ "n", "i", "x" }, "<RightDrag>", "<Nop>")
 
 -- no multicursor on ctrl+click (built into nvim 0.13); Q and friends still work
+-- plugins/debug.lua remaps it to toggle a breakpoint
 vim.keymap.set("n", "<C-LeftMouse>", "<Nop>")
 
 -- reset
